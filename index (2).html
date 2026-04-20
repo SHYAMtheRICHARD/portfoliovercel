@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shyam A — Portfolio</title>
+<meta name="description" content="Shyam A — AI & Data Science student building intelligent systems across backend, IoT, security, and beyond. Chennai, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f2ef;
+    --surface: #eceae6;
+    --border: #c8c4bc;
+    --text: #1a1916;
+    --muted: #6b6860;
+    --accent: #1a1916;
+    --red: #c0392b;
+    --green: #27ae60;
+    --amber: #e67e22;
+    --tag-bg: #dedad4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: rgba(244,242,239,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    padding: 80px 48px 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-label::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--muted);
+    display: inline-block;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -1px;
+    margin-bottom: 32px;
+  }
+
+  .hero-name span { display: block; }
+
+  .hero-name .name-last {
+    -webkit-text-stroke: 1.5px var(--text);
+    color: transparent;
+  }
+
+  .hero-bio {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 400px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    border: 1px solid var(--text);
+    color: var(--text);
+    transition: all 0.2s;
+    cursor: pointer;
+    background: transparent;
+  }
+
+  .btn-fill {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .btn:hover { background: var(--text); color: var(--bg); }
+  .btn-fill:hover { background: transparent; color: var(--text); }
+
+  .hero-right {
+    padding: 80px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0;
+  }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-row:first-child { border-top: 1px solid var(--border); }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 1px;
+  }
+
+  /* ── SECTIONS ── */
+  section { border-bottom: 1px solid var(--border); }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding: 40px 48px 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 1px;
+  }
+
+  .section-body { padding: 48px; }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .about-text {
+    padding-right: 48px;
+    border-right: 1px solid var(--border);
+  }
+
+  .about-text p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .about-details { padding-left: 48px; }
+
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .detail-item:last-child { border-bottom: none; }
+
+  .detail-key {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .detail-val {
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .skill-cat {
+    padding: 32px;
+    border-right: 1px solid var(--border);
+  }
+
+  .skill-cat:last-child { border-right: none; }
+
+  .skill-cat-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 6px 12px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .project-card {
+    padding: 40px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .project-card:hover { background: var(--surface); }
+  .project-card:nth-child(even) { border-right: none; }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .project-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .project-stack {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .stack-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .project-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--text);
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+
+  .project-link:hover { opacity: 0.5; }
+
+  /* Badge for featured / in progress */
+  .project-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--text);
+    color: var(--text);
+    margin-bottom: 16px;
+    margin-left: 8px;
+  }
+
+  .project-badge.wip {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  /* ── EXPLORING ── */
+  .exploring-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .explore-card {
+    padding: 32px;
+    border-right: 1px solid var(--border);
+  }
+
+  .explore-card:last-child { border-right: none; }
+
+  .explore-icon {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  .explore-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .explore-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .contact-left {
+    padding: 48px;
+    border-right: 1px solid var(--border);
+  }
+
+  .contact-tagline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 0.95;
+    margin-bottom: 32px;
+  }
+
+  .contact-tagline span {
+    display: block;
+    -webkit-text-stroke: 1px var(--text);
+    color: transparent;
+  }
+
+  .contact-note {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 360px;
+  }
+
+  .contact-right {
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+
+  .contact-link:first-child { border-top: 1px solid var(--border); }
+  .contact-link:hover .contact-arrow { transform: translate(4px, -4px); }
+
+  .contact-link-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .contact-link-val {
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .contact-arrow {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .footer-back {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-back:hover { color: var(--text); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-label  { animation: fadeUp 0.7s ease both; animation-delay: 0.1s; }
+  .hero-name   { animation: fadeUp 0.7s ease both; animation-delay: 0.25s; }
+  .hero-bio    { animation: fadeUp 0.7s ease both; animation-delay: 0.4s; }
+  .hero-cta    { animation: fadeUp 0.7s ease both; animation-delay: 0.55s; }
+  .hero-right  { animation: fadeUp 0.7s ease both; animation-delay: 0.65s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 10px; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 60px 24px 40px; border-right: none; border-bottom: 1px solid var(--border); }
+    .hero-right { padding: 40px 24px; }
+
+    .section-header { padding: 32px 24px 24px; }
+    .section-body { padding: 32px 24px; }
+
+    .about-grid { grid-template-columns: 1fr; }
+    .about-text { padding-right: 0; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 32px; margin-bottom: 32px; }
+    .about-details { padding-left: 0; }
+
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .skill-cat:nth-child(2n) { border-right: none; }
+    .skill-cat:nth-child(n+3) { border-top: 1px solid var(--border); }
+
+    .projects-list { grid-template-columns: 1fr; }
+    .project-card { border-right: none; }
+    .project-card:nth-child(even) { border-right: none; }
+
+    .exploring-grid { grid-template-columns: 1fr 1fr; }
+    .explore-card:nth-child(2n) { border-right: none; }
+    .explore-card:nth-child(n+3) { border-top: 1px solid var(--border); }
+
+    .contact-inner { grid-template-columns: 1fr; }
+    .contact-left { border-right: none; border-bottom: 1px solid var(--border); }
+
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .skill-cat:nth-child(2n) { border-right: none; }
+    .skill-cat { border-top: 1px solid var(--border); }
+    .exploring-grid { grid-template-columns: 1fr; }
+    .explore-card { border-right: none; border-top: 1px solid var(--border); }
+    .explore-card:first-child { border-top: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SA</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#exploring">Exploring</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-label">Open to internships · Chennai, IN</div>
+    <h1 class="hero-name">
+      <span class="name-first">SHYAM </span> 
+      
+    </h1>
+    <p class="hero-bio">
+      <strong>AI & Data Science student</strong> who believes intelligence should live everywhere —
+      in backend systems, IoT sensors, security tools, and real-world products.
+      I don't just study AI. I wire it into things that matter.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-fill">View Projects</a>
+      <a href="#contact" class="btn">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-row">
+      <span class="stat-label">Degree</span>
+      <span class="stat-value">B.TECH AI & DS</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Year</span>
+      <span class="stat-value">3RD YEAR</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Projects Shipped</span>
+      <span class="stat-value">06</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Target Role</span>
+      <span class="stat-value">AI ENGINEER</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Location</span>
+      <span class="stat-value">INDIA</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">ABOUT ME</h2>
+  </div>
+  <div class="section-body">
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm <strong>Shyam A</strong> — a 3rd-year B.Tech student in <strong>AI & Data Science</strong>
+          based in Chennai, India. My obsession is simple: take artificial intelligence and make it useful
+          in the real world — not just in research papers.
+        </p>
+        <p>
+          I build across domains. <strong>Backend systems</strong> that serve intelligent APIs.
+          <strong>ML pipelines</strong> that go from raw sensor data to actionable predictions.
+          <strong>Security tools</strong> powered by LLMs. <strong>Government-facing apps</strong>
+          that match citizens to schemes they didn't know existed. If there's a problem,
+          I look for the version of it where AI makes the biggest difference.
+        </p>
+        <p>
+          My long-term focus is <strong>Automotive AI & Edge Computing</strong> — bringing
+          real-time intelligence to OBD2 sensors, predictive diagnostics, and vehicle systems.
+          I'm also actively exploring NLP, cloud ML deployment, and deep learning architectures.
+        </p>
+        <p>
+          I'm not trying to be a generalist. I'm building depth — one real project at a time.
+        </p>
+      </div>
+      <div class="about-details">
+        <div class="detail-item">
+          <span class="detail-key">Name</span>
+          <span class="detail-val">Shyam A</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-key">Location</span>
+          <span class="detail-val">Chennai, Tamil Nadu, India</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-key">Degree</span>
+          <span class="detail-val">B.Tech — AI & Data Science (Pre-final year)</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-key">Target Roles</span>
+          <span class="detail-val">AI Engineer · Backend Developer · Systems Architect</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-key">GitHub</span>
+          <span class="detail-val">github.com/SHYAMtheRICHARD</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-key">Email</span>
+          <span class="detail-val">richardshyam33@gmail.com</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-key">Currently Building</span>
+          <span class="detail-val">Automotive Edge AI prototype with OBD2 sensor integration</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">SKILLS</h2>
+  </div>
+  <div class="section-body" style="padding:0;">
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <div class="skill-cat-title">AI & Data Science</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">Deep Learning</span>
+          <span class="skill-tag">CNNs</span>
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">SHAP</span>
+          <span class="skill-tag">XGBoost</span>
+          <span class="skill-tag">LLM Integration</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title">Backend & Full-Stack</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Express.js</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">JWT Auth</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">SQLite</span>
+          <span class="skill-tag">MERN Stack</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title">Systems & IoT</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Edge Computing</span>
+          <span class="skill-tag">OBD2 Sensors</span>
+          <span class="skill-tag">IoT Integration</span>
+          <span class="skill-tag">Real-time Processing</span>
+          <span class="skill-tag">Data Warehousing</span>
+          <span class="skill-tag">DSA</span>
+          <span class="skill-tag">Operating Systems</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-title">AI Security & Analysis</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Vulnerability Analysis</span>
+          <span class="skill-tag">CVSS Scoring</span>
+          <span class="skill-tag">OWASP Top 10</span>
+          <span class="skill-tag">Static Analysis</span>
+          <span class="skill-tag">NVD API</span>
+          <span class="skill-tag">SEO Audit</span>
+          <span class="skill-tag">PageSpeed Insights</span>
+          <span class="skill-tag">Core Web Vitals</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">PROJECTS</h2>
+  </div>
+  <div class="section-body" style="padding:0;">
+    <div class="projects-list">
+
+      <!-- P1 -->
+      <div class="project-card">
+        <div class="project-num">P — 001</div>
+        <div class="project-name">AI SECURITY POSTURE ANALYZER</div>
+        <span class="project-badge wip">In Progress</span>
+        <p class="project-desc">
+          LLM-powered tool where developers paste code, configs, or architecture and receive
+          vulnerability detection with CVSS scores, threat modeling, and tailored fix recommendations.
+          Combines static pattern matching (OWASP Top 10), dependency scanning via NVD API,
+          and an interactive chat for follow-up questions — directly inspired by Securin's core domain.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">LLM (Claude / GPT)</span>
+          <span class="stack-tag">NVD API</span>
+          <span class="stack-tag">CVSS</span>
+          <span class="stack-tag">Static Analysis</span>
+          <span class="stack-tag">React</span>
+        </div>
+        <a href="https://github.com/SHYAMtheRICHARD" target="_blank" class="project-link">View on GitHub ↗</a>
+      </div>
+
+      <!-- P2 -->
+      <div class="project-card">
+        <div class="project-num">P — 002</div>
+        <div class="project-name">GOVSCHEME RECOMMENDER</div>
+        <p class="project-desc">
+          Profile-driven web application that matches users to 200+ Indian government schemes
+          and competitive exams. Uses a multi-parameter eligibility engine with 15+ attributes
+          (age, gender, income, education, category) to filter a structured JSON dataset
+          and surface personalised recommendations via a clean web dashboard.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">HTML/CSS</span>
+          <span class="stack-tag">JavaScript</span>
+          <span class="stack-tag">Rule Engine</span>
+          <span class="stack-tag">JSON Pipeline</span>
+        </div>
+        <a href="https://github.com/SHYAMtheRICHARD" target="_blank" class="project-link">View on GitHub ↗</a>
+      </div>
+
+      <!-- P3 -->
+      <div class="project-card">
+        <div class="project-num">P — 003</div>
+        <div class="project-name">AI MOCK INTERVIEW ANALYZER</div>
+        <p class="project-desc">
+          Real-time speech analysis pipeline for confidence scoring and interview feedback.
+          Custom filler-word detection engine ("um", "uh", "like") achieves 92% accuracy.
+          Outputs a structured confidence score from 0–100 alongside a hesitation breakdown
+          and improvement recommendations — helping candidates prepare meaningfully.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Speech Processing</span>
+          <span class="stack-tag">NLP</span>
+          <span class="stack-tag">Signal Analysis</span>
+        </div>
+        <a href="https://github.com/SHYAMtheRICHARD" target="_blank" class="project-link">View on GitHub ↗</a>
+      </div>
+
+      <!-- P4 -->
+      <div class="project-card">
+        <div class="project-num">P — 004</div>
+        <div class="project-name">HEART DISEASE ML PREDICTOR</div>
+        <p class="project-desc">
+          Ensemble classification pipeline for heart disease prediction with full model
+          evaluation and feature importance visualisation. XGBoost reaches 91.4% accuracy
+          (F1: 90.6%). Random Forest at 89.2%. Features SHAP-based interpretability,
+          cross-validation metrics, and comprehensive preprocessing — a complete clinical ML workflow.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Scikit-learn</span>
+          <span class="stack-tag">XGBoost</span>
+          <span class="stack-tag">Pandas</span>
+          <span class="stack-tag">SHAP</span>
+          <span class="stack-tag">NumPy</span>
+        </div>
+        <a href="https://github.com/SHYAMtheRICHARD/delaypredictionmlmodel" target="_blank" class="project-link">View on GitHub ↗</a>
+      </div>
+
+      <!-- P5 -->
+      <div class="project-card">
+        <div class="project-num">P — 005</div>
+        <div class="project-name">AUTOMOTIVE EDGE AI ARCHITECTURE</div>
+        <p class="project-desc">
+          Conceptual edge computing system for real-time predictive vehicle diagnostics.
+          Architecture: OBD2 sensors → edge processing → ML inference → cloud sync.
+          Focuses on sensor data fusion pipelines, anomaly detection, and predictive
+          maintenance alerts — a blueprint for bringing AI to where vehicles actually operate.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Edge AI</span>
+          <span class="stack-tag">OBD2</span>
+          <span class="stack-tag">IoT</span>
+          <span class="stack-tag">Sensor Fusion</span>
+          <span class="stack-tag">Predictive ML</span>
+          <span class="stack-tag">Cloud Sync</span>
+        </div>
+        <a href="https://github.com/SHYAMtheRICHARD" target="_blank" class="project-link">View on GitHub ↗</a>
+      </div>
+
+      <!-- P6: Audit folded in as a project -->
+      <div class="project-card">
+        <div class="project-num">P — 006</div>
+        <div class="project-name">TECEZE.COM — WEB AUDIT</div>
+        <p class="project-desc">
+          Full web performance and SEO audit of teceze.com. Identified a 19MB page size,
+          LCP of 7.8s (3× over threshold), 405KB unused JavaScript, and 90%+ branded-only
+          keyword profile. Delivered structured findings with CVSS-style severity rankings
+          and 8 prioritised remediation recommendations covering performance, SEO, and accessibility.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">PageSpeed Insights</span>
+          <span class="stack-tag">Ubersuggest</span>
+          <span class="stack-tag">Core Web Vitals</span>
+          <span class="stack-tag">SEO Analysis</span>
+          <span class="stack-tag">WCAG</span>
+        </div>
+        <a href="https://github.com/SHYAMtheRICHARD" target="_blank" class="project-link">View on GitHub ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CURRENTLY EXPLORING -->
+<section id="exploring">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">CURRENTLY EXPLORING</h2>
+  </div>
+  <div class="section-body" style="padding:0;">
+    <div class="exploring-grid">
+      <div class="explore-card">
+        <div class="explore-icon">☁️</div>
+        <div class="explore-title">CLOUD ML DEPLOYMENT</div>
+        <p class="explore-desc">
+          Learning AWS and GCP for deploying trained ML models at scale —
+          moving from notebook experiments to real inference endpoints.
+        </p>
+      </div>
+      <div class="explore-card">
+        <div class="explore-icon">🧠</div>
+        <div class="explore-title">NLP APPLICATIONS</div>
+        <p class="explore-desc">
+          Diving into transformers, sentiment analysis, and text classification —
+          building toward LLM-integrated tools with real retrieval and reasoning.
+        </p>
+      </div>
+      <div class="explore-card">
+        <div class="explore-icon">🚗</div>
+        <div class="explore-title">EDGE AI FOR VEHICLES</div>
+        <p class="explore-desc">
+          Prototyping OBD2 sensor integration and on-device ML inference for
+          automotive diagnostics — real-time intelligence with minimal latency.
+        </p>
+      </div>
+      <div class="explore-card">
+        <div class="explore-icon">⚡</div>
+        <div class="explore-title">MODEL OPTIMISATION</div>
+        <p class="explore-desc">
+          Studying quantization, pruning, and distillation techniques to run
+          capable models on resource-constrained edge hardware.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-number">05</span>
+    <h2 class="section-title">CONTACT</h2>
+  </div>
+  <div class="section-body" style="padding:0;">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <div class="contact-tagline">
+          LET'S
+          <span>BUILD</span>
+          SOMETHING.
+        </div>
+        <p class="contact-note">
+          Open to internships, collaborations, and interesting problems.
+          If you're building something at the intersection of AI and the real world —
+          I want to hear about it.
+        </p>
+      </div>
+      <div class="contact-right">
+        <a href="mailto:richardshyam33@gmail.com" class="contact-link">
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">richardshyam33@gmail.com</div>
+          </div>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a href="https://github.com/SHYAMtheRICHARD" target="_blank" class="contact-link">
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-val">github.com/SHYAMtheRICHARD</div>
+          </div>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/shyam-a-b22007301" target="_blank" class="contact-link">
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-val">linkedin.com/in/shyam-a-b22007301</div>
+          </div>
+          <span class="contact-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Shyam A · Chennai, India</span>
+  <a href="#home" class="footer-back">↑ Back to top</a>
+</footer>
+
+<script>
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--text)' : '';
+    });
+  });
+
+  // Subtle scroll-reveal for project cards
+  const cards = document.querySelectorAll('.project-card, .explore-card');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease, background 0.2s';
+    revealObserver.observe(card);
+  });
+</script>
+
+</body>
+</html>
